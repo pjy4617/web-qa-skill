@@ -1,0 +1,32 @@
+{
+  "name": "web-qa-skill",
+  "version": "0.1.0",
+  "description": "Next.js + Shadcn/UI + Supabase QA/QC orchestration skill for Claude Code (qa-planner → vitest-writer ∥ playwright-writer → qa-reviewer)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "pipeline": "node scripts/pipeline.mjs",
+    "parse": "node scripts/parse_results.mjs",
+    "coverage:check": "node scripts/coverage_check.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "skill",
+    "qa",
+    "qc",
+    "vitest",
+    "playwright",
+    "nextjs",
+    "shadcn",
+    "supabase"
+  ],
+  "author": "pjy4617",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pjy4617/web-qa-skill.git"
+  }
+}

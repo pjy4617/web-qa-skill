@@ -1,0 +1,31 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# 백업
+*.bak
+*.bak2
+
+# 테스트 산출물 (스킬 자체 실행 시 생성될 수 있음)
+coverage/
+test-results/
+playwright-report/
+playwright-results.json
+playwright-junit.xml
+/.auth/
+vitest-results.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 에디터
+.vscode/
+.idea/
+*.swp
+
+# OMC (Claude Code 오케스트레이션 상태 — 커밋 금지)
+.omc/
+.claude/

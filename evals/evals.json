@@ -1,0 +1,54 @@
+{
+  "skill_name": "web-qa",
+  "evals": [
+    {
+      "id": 1,
+      "name": "새 프로젝트 초기 테스트 스캐폴딩",
+      "prompt": "Next.js 15 + Shadcn/UI + Supabase 기반 블로그 프로젝트야. 아직 테스트가 하나도 없어. 로그인 폼, 게시물 CRUD, 대시보드 정도의 핵심 기능에 대해 단위·통합·E2E 테스트를 다 만들어주고 GitHub Actions CI도 설정해줘.",
+      "expected_output": "vitest.config.ts, playwright.config.ts, tests/setup.ts, MSW handlers, 3~5개의 .test.tsx 파일, 1~2개의 e2e .spec.ts, .github/workflows/qa.yml 생성. 최소 1회 vitest 실행 성공 (또는 실패 시 qa-reviewer가 원인 분석).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Shadcn Dialog + react-hook-form 조합 테스트",
+      "prompt": "게시물 작성 Dialog가 있는데 (Shadcn Dialog + react-hook-form + zod), 이걸 단위 테스트로 커버하고 E2E로도 실제 저장 플로우 검증해줘. Dialog 내부의 title/content 필드 validation 에러 케이스도 포함.",
+      "expected_output": "vitest-writer가 components/post-dialog.test.tsx를 생성하고 getByRole('dialog')로 스코핑. playwright-writer가 tests/e2e/post-create.spec.ts를 생성. 검증: role=dialog 사용, FormMessage(role=alert) assertion 포함, Dialog trigger 클릭 시퀀스 올바름.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Supabase RLS 정책 검증",
+      "prompt": "Supabase posts 테이블의 RLS 정책(자기 게시물만 수정·삭제 가능)이 실제로 동작하는지 검증하는 테스트 작성해줘. 로컬 supabase start 전제로 ok.",
+      "expected_output": "tests/e2e/rls-posts.spec.ts 생성. supabase admin client로 seed, anon client로 권한 시도. 타인 게시물 update 시도 → error 또는 0 rows. 검증: service_role 키가 코드에 하드코딩되지 않음, .env.test.example 제공.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "기존 테스트 보강 (커버리지 부족 해소)",
+      "prompt": "지금 커버리지가 45%야. 80%까지 올리고 싶은데 부족한 부분을 qa-reviewer가 찾아주고 vitest-writer가 보강 테스트 작성해줘.",
+      "expected_output": "pipeline.mjs로 현재 커버리지 측정 → coverage_check.mjs로 부족 파일 top-N 추출 → 각 파일에 대한 보강 테스트 추가. 검증: 추가된 테스트가 실제 uncovered 줄을 타겟하는지 qa-reviewer 분석 포함.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Playwright flaky test 진단",
+      "prompt": "E2E 테스트가 로컬에선 되는데 CI에서 가끔 실패해. tests/e2e/checkout.spec.ts가 의심스러워. 원인 진단하고 고쳐줘.",
+      "expected_output": "qa-reviewer가 playwright-results.json의 flaky 항목 또는 실패 stack trace 분석 → category='flaky' 또는 'environment' 분류 → next_actions에 구체 수정안 (waitForTimeout 제거, waitFor 교체, webServer timeout 조정 등). playwright-writer 재호출로 수정 적용.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "복잡한 폼 테스트 (조건부 렌더링 + validation)",
+      "prompt": "회원가입 폼이 이메일 유형에 따라 추가 필드가 동적으로 노출돼. 이런 조건부 렌더링 포함 폼의 테스트를 vitest로 꼼꼼히 짜줘.",
+      "expected_output": "tests/integration/signup-form.test.tsx 생성. 최소 5개 케이스: 기본 렌더, 이메일 타입별 조건부 필드, zod validation 에러, 제출 성공, 제출 실패. findBy* 사용으로 비동기 처리.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "접근성(a11y) 자동 검증",
+      "prompt": "주요 페이지(홈, 대시보드, 설정) 접근성 위반이 없는지 자동으로 검증하고 싶어. axe-core 기반으로 playwright 테스트 추가해줘.",
+      "expected_output": "@axe-core/playwright 의존성 추가 지시, tests/e2e/a11y.spec.ts 생성. 각 페이지에서 AxeBuilder().analyze() → violations.length === 0 expect. 검증: 최소 3개 페이지 커버, 특정 영역 제외(exclude) 예시 포함.",
+      "files": []
+    }
+  ]
+}
